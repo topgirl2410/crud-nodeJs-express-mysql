@@ -1,10 +1,10 @@
 import express from 'express';
 
 // Initialization
-
+const app = express();
 
 // Settings
-
+app.set('port', process.env.PORT || 3000);
 
 // Middlewares
 
@@ -16,3 +16,6 @@ import express from 'express';
 
 
 // Run Server
+app.listen(app.get('port'), () => {
+    console.log('Server on port', app.get('port'));
+});
